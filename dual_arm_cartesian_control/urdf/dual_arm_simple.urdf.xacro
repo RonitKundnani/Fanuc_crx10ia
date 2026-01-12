@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dual_arm_system">
+
+  <!-- Parameters -->
+  <xacro:arg name="arm_separation" default="1.5"/>
+  
+  <!-- Base platform (this will be our root) -->
+  <link name="base_platform">
+    <visual>
+      <geometry>
+        <box size="2.0 1.0 0.1"/>
+      </geometry>
+      <material name="platform_material">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="2.0 1.0 0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="50.0"/>
+      <inertia ixx="4.17" ixy="0.0" ixz="0.0" iyy="16.67" iyz="0.0" izz="20.83"/>
+    </inertial>
+  </link>
+
+  <!-- Left arm base -->
+  <link name="left_arm_base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/base_link.stl"/>
+      </geometry>
+      <material name="left_arm_material">
+        <color rgba="0.2 0.8 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/base_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00270833333333" ixy="0" ixz="0" iyy="0.00270833333333" iyz="0" izz="0.005"/>
+    </inertial>
+  </link>
+  
+  <joint name="platform_to_left_arm" type="fixed">
+    <parent link="base_platform"/>
+    <child link="left_arm_base_link"/>
+    <origin xyz="-0.75 0 0.15" rpy="0 0 0.785398"/>
+  </joint>
+
+  <!-- Right arm base -->
+  <link name="right_arm_base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/base_link.stl"/>
+      </geometry>
+      <material name="right_arm_material">
+        <color rgba="0.8 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/base_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00270833333333" ixy="0" ixz="0" iyy="0.00270833333333" iyz="0" izz="0.005"/>
+    </inertial>
+  </link>
+  
+  <joint name="platform_to_right_arm" type="fixed">
+    <parent link="base_platform"/>
+    <child link="right_arm_base_link"/>
+    <origin xyz="0.75 0 0.15" rpy="0 0 -0.785398"/>
+  </joint>
+
+  <!-- Add some visual indicators for the arm orientations -->
+  <link name="left_arm_indicator">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.3"/>
+      </geometry>
+      <material name="left_indicator">
+        <color rgba="0.0 1.0 0.0 0.8"/>
+      </material>
+    </visual>
+  </link>
+  
+  <joint name="left_arm_to_indicator" type="fixed">
+    <parent link="left_arm_base_link"/>
+    <child link="left_arm_indicator"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+  </joint>
+
+  <link name="right_arm_indicator">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.3"/>
+      </geometry>
+      <material name="right_indicator">
+        <color rgba="1.0 0.0 0.0 0.8"/>
+      </material>
+    </visual>
+  </link>
+  
+  <joint name="right_arm_to_indicator" type="fixed">
+    <parent link="right_arm_base_link"/>
+    <child link="right_arm_indicator"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+  </joint>
+
+</robot>

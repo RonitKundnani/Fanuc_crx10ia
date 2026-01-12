@@ -1,0 +1,67 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    # Joint state broadcaster
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Left arm Cartesian controller
+    left_arm_cartesian_controller:
+      type: dual_arm_cartesian_control/CartesianController
+      
+    # Right arm Cartesian controller  
+    right_arm_cartesian_controller:
+      type: dual_arm_cartesian_control/CartesianController
+
+# Left arm Cartesian controller configuration
+left_arm_cartesian_controller:
+  ros__parameters:
+    arm_prefix: "left_arm"
+    joint_names:
+      - left_arm_joint_1
+      - left_arm_joint_2
+      - left_arm_joint_3
+      - left_arm_joint_4
+      - left_arm_joint_5
+      - left_arm_joint_6
+    
+    base_link: "left_arm_base_link"
+    tip_link: "left_arm_tool0"
+    
+    control_rate: 100.0
+    position_tolerance: 0.01      # 1cm
+    orientation_tolerance: 0.1    # ~5.7 degrees
+    velocity_limit: 1.0           # m/s
+    
+    # PD control gains
+    kp_position: 10.0
+    kp_orientation: 5.0
+    kd_position: 1.0
+    kd_orientation: 0.5
+
+# Right arm Cartesian controller configuration
+right_arm_cartesian_controller:
+  ros__parameters:
+    arm_prefix: "right_arm"
+    joint_names:
+      - right_arm_joint_1
+      - right_arm_joint_2
+      - right_arm_joint_3
+      - right_arm_joint_4
+      - right_arm_joint_5
+      - right_arm_joint_6
+    
+    base_link: "right_arm_base_link"
+    tip_link: "right_arm_tool0"
+    
+    control_rate: 100.0
+    position_tolerance: 0.01      # 1cm
+    orientation_tolerance: 0.1    # ~5.7 degrees
+    velocity_limit: 1.0           # m/s
+    
+    # PD control gains
+    kp_position: 10.0
+    kp_orientation: 5.0
+    kd_position: 1.0
+    kd_orientation: 0.5

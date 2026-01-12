@@ -1,0 +1,19 @@
+# Goal
+int32 coordination_mode
+DualArmCommand command
+float64 max_planning_time
+bool plan_only
+
+---
+
+# Result  
+bool success
+string message
+float64 actual_execution_time
+
+---
+
+# Feedback
+DualArmStatus current_status
+float64 progress_percentage
+string current_phase  # "planning", "executing", "completed"

@@ -1,0 +1,109 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    # Joint state broadcaster (publishes all joint states)
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Left arm controller
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      
+    # Right arm controller  
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# Left arm joint trajectory controller configuration
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - left_arm_joint_1
+      - left_arm_joint_2
+      - left_arm_joint_3
+      - left_arm_joint_4
+      - left_arm_joint_5
+      - left_arm_joint_6
+    
+    command_interfaces:
+      - position
+    
+    state_interfaces:
+      - position
+      - velocity
+    
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    
+    allow_partial_joints_goal: false
+    open_loop_control: true
+    allow_integration_in_goal_trajectories: true
+    
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.6
+      left_arm_joint_1:
+        trajectory: 0.2
+        goal: 0.1
+      left_arm_joint_2:
+        trajectory: 0.2
+        goal: 0.1
+      left_arm_joint_3:
+        trajectory: 0.2
+        goal: 0.1
+      left_arm_joint_4:
+        trajectory: 0.2
+        goal: 0.1
+      left_arm_joint_5:
+        trajectory: 0.2
+        goal: 0.1
+      left_arm_joint_6:
+        trajectory: 0.2
+        goal: 0.1
+
+# Right arm joint trajectory controller configuration
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - right_arm_joint_1
+      - right_arm_joint_2
+      - right_arm_joint_3
+      - right_arm_joint_4
+      - right_arm_joint_5
+      - right_arm_joint_6
+    
+    command_interfaces:
+      - position
+    
+    state_interfaces:
+      - position
+      - velocity
+    
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    
+    allow_partial_joints_goal: false
+    open_loop_control: true
+    allow_integration_in_goal_trajectories: true
+    
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.6
+      right_arm_joint_1:
+        trajectory: 0.2
+        goal: 0.1
+      right_arm_joint_2:
+        trajectory: 0.2
+        goal: 0.1
+      right_arm_joint_3:
+        trajectory: 0.2
+        goal: 0.1
+      right_arm_joint_4:
+        trajectory: 0.2
+        goal: 0.1
+      right_arm_joint_5:
+        trajectory: 0.2
+        goal: 0.1
+      right_arm_joint_6:
+        trajectory: 0.2
+        goal: 0.1

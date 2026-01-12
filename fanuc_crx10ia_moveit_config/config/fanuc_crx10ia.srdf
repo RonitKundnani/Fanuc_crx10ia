@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="fanuc_crx10ial">
+    <end_effector
+        name="robotiq_gripper"
+        parent_link="tool0"
+        group="gripper"
+        parent_group="manipulator"/>
+
+    <!--GROUPS: Representation of a set of joints and links that are considered for motion planning-->
+    <group name="manipulator">
+        <chain base_link="base_link" tip_link="tool0"/>
+    </group>
+    <group name="gripper">
+        <joint name="palm_finger_1_joint"/>
+        <joint name="palm_finger_2_joint"/>
+    </group>
+
+    <!--GROUP STATES: Named robot configurations-->
+    <group_state name="home" group="manipulator">
+        <joint name="joint_1" value="0"/>
+        <joint name="joint_2" value="0"/>
+        <joint name="joint_3" value="0"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="0"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+
+    <group_state name="ready" group="manipulator">
+        <joint name="joint_1" value="0"/>
+        <joint name="joint_2" value="-0.7854"/>
+        <joint name="joint_3" value="1.5708"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="0.7854"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+
+    <group_state name="extended" group="manipulator">
+        <joint name="joint_1" value="0"/>
+        <joint name="joint_2" value="0"/>
+        <joint name="joint_3" value="1.5708"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="0"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+
+    <group_state name="open" group="gripper">
+        <joint name="palm_finger_1_joint" value="0.0"/>
+        <joint name="palm_finger_2_joint" value="0.0"/>
+    </group_state>
+
+    <group_state name="closed" group="gripper">
+        <joint name="palm_finger_1_joint" value="0.2"/>
+        <joint name="palm_finger_2_joint" value="-0.2"/>
+    </group_state>
+
+    
+
+
+    <!--DISABLE COLLISIONS: Pairs of links that are allowed to collide-->
+    <disable_collisions link1="base_link" link2="link_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="link_2" reason="Never"/>
+    <disable_collisions link1="link_1" link2="link_2" reason="Adjacent"/>
+    <disable_collisions link1="link_1" link2="link_3" reason="Never"/>
+    <disable_collisions link1="link_2" link2="link_3" reason="Adjacent"/>
+    <disable_collisions link1="link_2" link2="link_4" reason="Never"/>
+    <disable_collisions link1="link_3" link2="link_4" reason="Adjacent"/>
+    <disable_collisions link1="link_3" link2="link_5" reason="Never"/>
+    <disable_collisions link1="link_4" link2="link_5" reason="Adjacent"/>
+    <disable_collisions link1="link_4" link2="link_6" reason="Never"/>
+    <disable_collisions link1="link_5" link2="link_6" reason="Adjacent"/>
+    
+    <!-- Gripper collision disabling -->
+    <!-- Disable collisions between robot arm and gripper -->
+    <disable_collisions link1="link_5" link2="robotiq_palm" reason="Never"/>
+    <disable_collisions link1="link_5" link2="robotiq_finger_1" reason="Never"/>
+    <disable_collisions link1="link_5" link2="robotiq_finger_2" reason="Never"/>
+    <disable_collisions link1="link_5" link2="palm" reason="Never"/>
+    <disable_collisions link1="link_6" link2="robotiq_palm" reason="Never"/>
+    <disable_collisions link1="link_6" link2="robotiq_finger_1" reason="Never"/>
+    <disable_collisions link1="link_6" link2="robotiq_finger_2" reason="Never"/>
+    <disable_collisions link1="link_6" link2="palm" reason="Never"/>
+    
+    <!-- Disable collisions between gripper components -->
+    <disable_collisions link1="robotiq_palm" link2="robotiq_finger_1" reason="Adjacent"/>
+    <disable_collisions link1="robotiq_palm" link2="robotiq_finger_2" reason="Adjacent"/>
+    <disable_collisions link1="robotiq_palm" link2="palm" reason="Adjacent"/>
+    <disable_collisions link1="palm" link2="robotiq_finger_1" reason="Never"/>
+    <disable_collisions link1="palm" link2="robotiq_finger_2" reason="Never"/>
+    
+    <!-- Disable collisions between finger links -->
+    <disable_collisions link1="finger_1_link_0" link2="finger_1_link_1" reason="Adjacent"/>
+    <disable_collisions link1="finger_1_link_1" link2="finger_1_link_2" reason="Adjacent"/>
+    <disable_collisions link1="finger_1_link_2" link2="finger_1_link_3" reason="Adjacent"/>
+    <disable_collisions link1="finger_2_link_0" link2="finger_2_link_1" reason="Adjacent"/>
+    <disable_collisions link1="finger_2_link_1" link2="finger_2_link_2" reason="Adjacent"/>
+    <disable_collisions link1="finger_2_link_2" link2="finger_2_link_3" reason="Adjacent"/>
+    <disable_collisions link1="finger_middle_link_0" link2="finger_middle_link_1" reason="Adjacent"/>
+    <disable_collisions link1="finger_middle_link_1" link2="finger_middle_link_2" reason="Adjacent"/>
+    <disable_collisions link1="finger_middle_link_2" link2="finger_middle_link_3" reason="Adjacent"/>
+    
+    <!-- Disable collisions between finger links and palm/gripper base -->
+    <disable_collisions link1="finger_1_link_0" link2="robotiq_palm" reason="Never"/>
+    <disable_collisions link1="finger_1_link_1" link2="robotiq_palm" reason="Never"/>
+    <disable_collisions link1="finger_1_link_1" link2="palm" reason="Never"/>
+    <disable_collisions link1="finger_1_link_1" link2="robotiq_finger_1" reason="Never"/>
+    <disable_collisions link1="finger_2_link_0" link2="robotiq_palm" reason="Never"/>
+    <disable_collisions link1="finger_2_link_0" link2="palm" reason="Never"/>
+    <disable_collisions link1="finger_2_link_0" link2="robotiq_finger_3" reason="Never"/>
+    <disable_collisions link1="finger_2_link_1" link2="robotiq_palm" reason="Never"/>
+    <disable_collisions link1="finger_2_link_1" link2="palm" reason="Never"/>
+    <disable_collisions link1="finger_2_link_1" link2="robotiq_finger_1" reason="Never"/>
+    <disable_collisions link1="finger_middle_link_0" link2="palm" reason="Adjacent"/>
+    <disable_collisions link1="finger_middle_link_1" link2="palm" reason="Never"/>
+    <disable_collisions link1="finger_middle_link_1" link2="robotiq_finger_2" reason="Never"/>
+    
+    <!-- Disable collisions between finger links and robot arm -->
+    <disable_collisions link1="finger_1_link_0" link2="link_6" reason="Never"/>
+    <disable_collisions link1="finger_2_link_0" link2="link_5" reason="Never"/>
+    <disable_collisions link1="finger_2_link_0" link2="link_6" reason="Never"/>
+    
+    <!-- Additional gripper finger collisions -->
+    <disable_collisions link1="link_5" link2="robotiq_finger_3" reason="Never"/>
+    <disable_collisions link1="link_6" link2="robotiq_finger_3" reason="Never"/>
+    <disable_collisions link1="palm" link2="robotiq_finger_3" reason="Never"/>
+</robot>

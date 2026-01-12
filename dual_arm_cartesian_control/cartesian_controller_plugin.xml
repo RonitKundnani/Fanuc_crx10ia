@@ -1,0 +1,10 @@
+<library path="cartesian_controller">
+  <class name="dual_arm_cartesian_control/CartesianController" 
+         type="dual_arm_cartesian_control::CartesianController" 
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Cartesian space controller for individual robot arms using Jacobian-based control.
+      Supports pose control, velocity control, and trajectory following in Cartesian space.
+    </description>
+  </class>
+</library>

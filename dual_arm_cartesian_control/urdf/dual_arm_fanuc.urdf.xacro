@@ -1,0 +1,322 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dual_arm_fanuc_system">
+
+  <!-- Parameters -->
+  <xacro:arg name="arm_separation" default="1.5"/>
+  <xacro:arg name="left_arm_angle" default="0.785398"/>  <!-- 45 degrees -->
+  <xacro:arg name="right_arm_angle" default="-0.785398"/> <!-- -45 degrees -->
+  
+  <!-- Macro to create a single Fanuc arm with prefix -->
+  <xacro:macro name="fanuc_arm" params="prefix parent_link xyz rpy">
+    
+    <!-- Include all links from the original robot with prefix -->
+    <link name="${prefix}_base_link">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/base_link.stl"/>
+        </geometry>
+        <material name="${prefix}_base_material">
+          <color rgba="0.23921568627450981 0.23921568627450981 0.23921568627450981 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/base_link.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <link name="${prefix}_link_1">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/link_1.stl"/>
+        </geometry>
+        <material name="${prefix}_link_material">
+          <color rgba="0.86 0.85 0.81 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/link_1.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <link name="${prefix}_link_2">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/link_2.stl"/>
+        </geometry>
+        <material name="${prefix}_link_material">
+          <color rgba="0.86 0.85 0.81 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/link_2.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <link name="${prefix}_link_3">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/link_3.stl"/>
+        </geometry>
+        <material name="${prefix}_link_material">
+          <color rgba="0.86 0.85 0.81 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/link_3.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <link name="${prefix}_link_4">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/link_4.stl"/>
+        </geometry>
+        <material name="${prefix}_link_material">
+          <color rgba="0.86 0.85 0.81 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/link_4.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <link name="${prefix}_link_5">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/link_5.stl"/>
+        </geometry>
+        <material name="${prefix}_link_material">
+          <color rgba="0.86 0.85 0.81 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/link_5.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <link name="${prefix}_link_6">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/visual/link_6.stl"/>
+        </geometry>
+        <material name="${prefix}_link_material">
+          <color rgba="0.86 0.85 0.81 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://fanuc_crx10ia_support/meshes/crx10ial/collision/link_6.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Tool frames -->
+    <link name="${prefix}_base"/>
+    <link name="${prefix}_flange"/>
+    <link name="${prefix}_tool0"/>
+
+    <!-- Joints for the main arm -->
+    <joint name="${parent_link}_to_${prefix}_base" type="fixed">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}_base_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+
+    <joint name="${prefix}_joint_1" type="revolute">
+      <axis xyz="0 0 1"/>
+      <origin rpy="0 0 0" xyz="0 0 0.245"/>
+      <parent link="${prefix}_base_link"/>
+      <child link="${prefix}_link_1"/>
+      <limit effort="0" lower="-3.141592653589793" upper="3.141592653589793" velocity="2.0943951023931953"/>
+    </joint>
+    
+    <joint name="${prefix}_joint_2" type="revolute">
+      <axis xyz="0 1 0"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="${prefix}_link_1"/>
+      <child link="${prefix}_link_2"/>
+      <limit effort="0" lower="-3.141592653589793" upper="3.141592653589793" velocity="2.0943951023931953"/>
+    </joint>
+    
+    <joint name="${prefix}_joint_3" type="revolute">
+      <axis xyz="0 1 0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.710"/>
+      <parent link="${prefix}_link_2"/>
+      <child link="${prefix}_link_3"/>
+      <limit effort="0" lower="-4.71238898038469" upper="4.71238898038469" velocity="3.141592653589793"/>
+    </joint>
+    
+    <joint name="${prefix}_joint_4" type="revolute">
+      <axis xyz="0 0 1"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="${prefix}_link_3"/>
+      <child link="${prefix}_link_4"/>
+      <limit effort="0" lower="-3.3161255787892263" upper="3.3161255787892263" velocity="3.141592653589793"/>
+    </joint>
+    
+    <joint name="${prefix}_joint_5" type="revolute">
+      <axis xyz="0 1 0"/>
+      <origin rpy="0 0 0" xyz="0.540 -0.150 0"/>
+      <parent link="${prefix}_link_4"/>
+      <child link="${prefix}_link_5"/>
+      <limit effort="0" lower="-3.141592653589793" upper="3.141592653589793" velocity="3.141592653589793"/>
+    </joint>
+    
+    <joint name="${prefix}_joint_6" type="revolute">
+      <axis xyz="0 0 1"/>
+      <origin rpy="0 0 0" xyz="0.160 0 0"/>
+      <parent link="${prefix}_link_5"/>
+      <child link="${prefix}_link_6"/>
+      <limit effort="0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793"/>
+    </joint>
+
+    <!-- Tool frame joints -->
+    <joint name="${prefix}_base_link-base" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0 0.245"/>
+      <parent link="${prefix}_base_link"/>
+      <child link="${prefix}_base"/>
+    </joint>
+    
+    <joint name="${prefix}_joint_6-flange" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <parent link="${prefix}_link_6"/>
+      <child link="${prefix}_flange"/>
+    </joint>
+    
+    <joint name="${prefix}_link_6-tool0" type="fixed">
+      <origin rpy="3.141592653589793 -1.5707963267948966 0" xyz="0 0 0"/>
+      <parent link="${prefix}_flange"/>
+      <child link="${prefix}_tool0"/>
+    </joint>
+
+  </xacro:macro>
+
+  <!-- Base platform -->
+  <link name="base_platform">
+    <visual>
+      <geometry>
+        <box size="2.0 1.0 0.1"/>
+      </geometry>
+      <material name="platform_material">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="2.0 1.0 0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="50.0"/>
+      <inertia ixx="4.17" ixy="0.0" ixz="0.0" iyy="16.67" iyz="0.0" izz="20.83"/>
+    </inertial>
+  </link>
+
+  <!-- Instantiate left arm -->
+  <xacro:fanuc_arm prefix="left_arm" parent_link="base_platform" 
+                   xyz="-0.75 0 0.15" rpy="0 0 $(arg left_arm_angle)"/>
+  
+  <!-- Instantiate right arm -->  
+  <xacro:fanuc_arm prefix="right_arm" parent_link="base_platform" 
+                   xyz="0.75 0 0.15" rpy="0 0 $(arg right_arm_angle)"/>
+
+  <!-- ros2_control for dual arms -->
+  <ros2_control name="DualArmSystem" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+      <param name="mock_sensor_commands">false</param>
+      <param name="state_following_offset">0.0</param>
+    </hardware>
+    
+    <!-- Left arm joints -->
+    <joint name="left_arm_joint_1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_arm_joint_2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_arm_joint_3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_arm_joint_4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_arm_joint_5">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_arm_joint_6">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    
+    <!-- Right arm joints -->
+    <joint name="right_arm_joint_1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_arm_joint_2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_arm_joint_3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_arm_joint_4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_arm_joint_5">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_arm_joint_6">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

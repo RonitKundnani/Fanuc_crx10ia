@@ -1,0 +1,14 @@
+# Request
+geometry_msgs/Pose left_target_pose
+geometry_msgs/Pose right_target_pose
+float64 duration
+float64 planning_time
+bool avoid_collisions
+
+---
+
+# Response
+bool success
+string message
+int32 trajectory_length
+float64 planned_execution_time
