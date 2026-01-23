@@ -7,6 +7,7 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_action REQUIRED)
 find_package(rclcpp_components REQUIRED)
@@ -116,9 +117,16 @@ install(DIRECTORY include/
 )
 
 # Install directories
-install(DIRECTORY config launch urdf scripts
+install(DIRECTORY config launch urdf
   DESTINATION share/${PROJECT_NAME}
   USE_SOURCE_PERMISSIONS
+)
+
+# Install Python scripts as executables
+install(PROGRAMS
+  scripts/test_dual_arm_controllers.py
+  scripts/comprehensive_test.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)
